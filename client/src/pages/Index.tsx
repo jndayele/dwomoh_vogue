@@ -1,0 +1,29 @@
+import SEOHead from "@/components/SEOHead";
+import Hero from "@/components/home/Hero";
+import NewArrivals from "@/components/home/NewArrivals";
+import SaleBanner from "@/components/home/SaleBanner";
+import TrendingPicks from "@/components/home/TrendingPicks";
+import BestSellers from "@/components/home/BestSellers";
+import Newsletter from "@/components/home/Newsletter";
+import TrustStrip from "@/components/home/TrustStrip";
+
+const Index = () => {
+  return (
+    <>
+      <SEOHead
+        title="Dwomoh Vogue — Walk Easy, Feel Good"
+        description="Ghana's premier shoe brand. Shop Crosscross slides, Ahenema sandals, Ghana Made Birkens, and more. Free delivery over GH₵500."
+        url="/"
+      />
+      <Hero />
+      <NewArrivals />
+      <SaleBanner />
+      <TrendingPicks />
+      <BestSellers />
+      <Newsletter />
+      <TrustStrip />
+    </>
+  );
+};
+
+export default Index;

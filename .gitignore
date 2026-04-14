@@ -1,0 +1,46 @@
+# --- Global ignores ---
+node_modules/
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+dist/
+build/
+.tmp
+.cache
+
+# --- Admin (Vite React app) ---
+admin/node_modules/
+admin/dist/
+admin/.env
+admin/.env.*
+admin/.vite/
+admin/.cache/
+
+# --- Client (Vite React app) ---
+client/node_modules/
+client/dist/
+client/.env
+client/.env.*
+client/.vite/
+client/.cache/
+
+# --- Backend (Node.js API) ---
+backend/node_modules/
+backend/.env
+backend/.env.*
+backend/logs/
+backend/debug.log
+backend/uploads/
+backend/temp/
+backend/.cache/
+
+# --- IDE and OS files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
