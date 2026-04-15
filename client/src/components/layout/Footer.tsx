@@ -14,23 +14,19 @@ const TikTokIcon = () => (
 const footerLinks: Record<string, { label: string; to?: string; action?: () => void }[]> = {
   Shop: [
     { label: "Men", to: "/shop/men" },
-    { label: "Women", to: "/shop/women" },
-    { label: "Kids", to: "/shop/kids" },
+    { label: "Ladies", to: "/shop/women" },
     { label: "Sale", to: "/shop/sale" },
     { label: "New Arrivals", to: "/shop/new-arrivals" },
     { label: "Best Sellers", to: "/shop/best-sellers" },
   ],
   Help: [
     { label: "FAQ", to: "/faq" },
-    { label: "Returns & Refunds", to: "/returns" },
     { label: "Shipping Info", to: "/shipping" },
     { label: "Track Order", to: "/track-order" },
     { label: "Contact Us", to: "/contact" },
   ],
   Company: [
     { label: "About Us", to: "/about" },
-    { label: "Blog", to: "/blog" },
-    { label: "Style Guide", to: "/blog" },
   ],
 };
 
@@ -39,17 +35,17 @@ const payments = ["Visa", "Mastercard", "MTN MoMo", "Vodafone Cash", "PayPal", "
 const Footer = () => {
   const [email, setEmail] = useState("");
 
-  const handleCareers = () => toast("We're hiring! Email careers@dwomohvogue.com");
-  const handlePress = () => toast("Press enquiries: press@dwomohvogue.com");
-
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="section-padding py-16">
         {/* Top */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div className="lg:col-span-1">
-            <Link to="/" className="inline-block">
+            <Link to="/" className="inline-flex items-center gap-2.5">
               <img src={logo} alt="Dwomoh Vogue" className="h-12 w-auto" />
+              <span className="font-heading font-bold text-base tracking-wide text-primary-foreground">
+                DWOMOH VOGUE
+              </span>
             </Link>
             <p className="text-primary-foreground/60 text-sm mt-2 font-body">Walk Easy, Feel Good</p>
             <div className="flex gap-3 mt-4">
@@ -85,20 +81,6 @@ const Footer = () => {
                     )}
                   </li>
                 ))}
-                {title === "Company" && (
-                  <>
-                    <li>
-                      <motion.button whileHover={{ x: 4 }} onClick={handleCareers} className="text-sm text-primary-foreground/60 hover:text-gold transition-colors font-body">
-                        Careers
-                      </motion.button>
-                    </li>
-                    <li>
-                      <motion.button whileHover={{ x: 4 }} onClick={handlePress} className="text-sm text-primary-foreground/60 hover:text-gold transition-colors font-body">
-                        Press
-                      </motion.button>
-                    </li>
-                  </>
-                )}
               </ul>
             </div>
           ))}

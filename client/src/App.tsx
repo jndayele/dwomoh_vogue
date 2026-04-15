@@ -8,6 +8,7 @@ import { CartProvider } from "@/contexts/CartContext";
 import Layout from "@/components/layout/Layout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoadingSpinner from "@/components/PageLoadingSpinner";
+import ScrollToTop from "@/components/ScrollToTop";
 
 // Lazy-loaded pages
 const Index = React.lazy(() => import("./pages/Index"));
@@ -48,6 +49,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ErrorBoundary>
+            <ScrollToTop />
             <Routes>
               <Route path="/" element={<Layout><LazyPage><Index /></LazyPage></Layout>} />
               <Route path="/shop" element={<Layout><LazyPage><Shop /></LazyPage></Layout>} />

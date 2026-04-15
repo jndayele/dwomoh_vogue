@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 
-const rotatingWords = ["For Men", "For Women", "For Children", "For Fashion Lovers"];
+const rotatingWords = ["For Men", "For Ladies", "For Children", "For Fashion Lovers"];
 
 const WordRotate = ({ words }: { words: string[] }) => {
   const [index, setIndex] = useState(0);
@@ -66,9 +66,9 @@ const Hero = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-gold text-xs md:text-sm tracking-[0.3em] uppercase font-body block"
+              className="text-gold text-base md:text-lg tracking-[0.2em] uppercase font-heading font-bold block"
             >
-              Ghana's Finest Footwear
+              DWOMOH VOGUE
             </motion.span>
 
             <h1 className="font-heading font-bold text-primary-foreground" style={{ fontSize: "clamp(48px, 7vw, 96px)", lineHeight: 1.1 }}>

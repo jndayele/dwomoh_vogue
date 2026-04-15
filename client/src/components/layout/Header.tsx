@@ -1,28 +1,25 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Heart, ShoppingBag, Search, Menu, X, User, ChevronDown, LogOut, Package, Star } from "lucide-react";
+import { Heart, ShoppingBag, Search, Menu, X, User, ChevronDown, LogOut, Package, Star, Home, ShoppingCart, Tag, MapPin, Info, Phone } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useCartContext } from "@/contexts/CartContext";
 import logo from "@/assets/logo.jpg";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  { label: "Men", href: "/shop/men", mega: true, items: [
-    { name: "Crosscross", href: "/shop/men/crosscross" }, { name: "Easywears", href: "/shop/men/loafers" },
+  { label: "Home", href: "/", icon: Home },
+  { label: "Shop", href: "/shop", icon: ShoppingCart },
+  { label: "Men", href: "/shop/men", icon: User, mega: true, items: [
+    { name: "Crisscross", href: "/shop/men/crosscross" }, { name: "Easywear", href: "/shop/men/loafers" },
     { name: "Ahenema", href: "/shop/men/ahenema" }, { name: "Ghana Made Birkens", href: "/shop/men/birkens" },
   ]},
-  { label: "Women", href: "/shop/women", mega: true, items: [
+  { label: "Ladies", href: "/shop/women", icon: Heart, mega: true, items: [
     { name: "Heels", href: "/shop/women/heels" }, { name: "Flats", href: "/shop/women/flats" },
     { name: "Sandals", href: "/shop/women/sandals" }, { name: "Sneakers", href: "/shop/women/sneakers" },
   ]},
-  { label: "Kids", href: "/shop/kids", dropdown: true, items: [
-    { name: "Boys", href: "/shop/kids" }, { name: "Girls", href: "/shop/kids" }, { name: "Toddlers", href: "/shop/kids" },
-  ]},
-  { label: "Sale", href: "/shop/sale", sale: true },
-  { label: "Track Order", href: "/track-order" },
-  { label: "About Us", href: "/about" },
+  { label: "Sale", href: "/shop/sale", sale: true, icon: Tag },
+  { label: "Track Order", href: "/track-order", icon: MapPin },
+  { label: "About Us", href: "/about", icon: Info },
 ];
 
 const Header = () => {
@@ -57,7 +54,6 @@ const Header = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -94,14 +90,17 @@ const Header = () => {
         className="sticky top-0 z-50 bg-card border-b border-border"
       >
         <div className="section-padding flex items-center justify-between gap-4">
-          {/* Logo */}
-          <Link to="/" className="shrink-0">
+          {/* Logo + Brand name */}
+          <Link to="/" className="shrink-0 flex items-center gap-2.5">
             <motion.img
               whileHover={{ scale: 1.05 }}
               src={logo}
               alt="Dwomoh Vogue"
               className="h-10 md:h-12 w-auto"
             />
+            <span className="font-heading font-bold text-base md:text-lg tracking-wide hidden sm:block">
+              DWOMOH VOGUE
+            </span>
           </Link>
 
           {/* Search */}
@@ -280,7 +279,7 @@ const Header = () => {
               className="relative"
               onMouseEnter={() => {
                 setHoveredNav(link.label);
-                if (link.mega || link.dropdown) setOpenMega(link.label);
+                if (link.mega) setOpenMega(link.label);
               }}
               onMouseLeave={() => {
                 setHoveredNav(null);
@@ -295,7 +294,7 @@ const Header = () => {
               >
                 {link.label}
                 {link.sale && <span className="ml-1 inline-block w-2 h-2 bg-destructive rounded-full" />}
-                {(link.mega || link.dropdown) && <ChevronDown size={12} className="inline ml-1" />}
+                {link.mega && <ChevronDown size={12} className="inline ml-1" />}
                 {currentUnderline === link.label && (
                   <motion.div
                     layoutId="nav-underline"
@@ -329,28 +328,9 @@ const Header = () => {
                     </div>
                     <div className="mt-4 pt-3 border-t border-border text-right">
                       <Link to={link.href} onClick={() => setOpenMega(null)} className="text-sm text-gold font-medium hover:underline">
-                        View All {link.label}'s →
+                        View All {link.label} →
                       </Link>
                     </div>
-                  </motion.div>
-                )}
-                {openMega === link.label && link.dropdown && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    className="absolute left-0 top-full mt-1 bg-card rounded-lg shadow-card-hover border border-border py-2 min-w-[160px] z-50"
-                  >
-                    {link.items?.map((item) => (
-                      <Link
-                        key={typeof item === 'string' ? item : item.name}
-                        to={typeof item === 'string' ? '#' : item.href}
-                        onClick={() => setOpenMega(null)}
-                        className="w-full text-left px-4 py-2 text-sm hover:bg-muted transition-colors block"
-                      >
-                        {typeof item === 'string' ? item : item.name}
-                      </Link>
-                    ))}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -359,7 +339,7 @@ const Header = () => {
         </nav>
       </motion.header>
 
-      {/* Mobile Drawer - Full screen overlay with nice design */}
+      {/* Mobile Drawer - AG Footwear style: left slide-in, clean layout with icons */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -372,98 +352,107 @@ const Header = () => {
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
-              initial={{ x: "100%" }}
+              initial={{ x: "-100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 z-[60] w-[85%] max-w-sm bg-card shadow-2xl flex flex-col"
+              className="fixed top-0 left-0 bottom-0 z-[60] w-[80%] max-w-[300px] bg-card shadow-2xl flex flex-col"
             >
               {/* Mobile menu header */}
               <div className="flex items-center justify-between p-5 border-b border-border">
-                <img src={logo} alt="Dwomoh Vogue" className="h-9 w-auto" />
-                <button onClick={() => setMobileOpen(false)} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-                  <X size={20} />
+                <div className="flex items-center gap-2">
+                  <img src={logo} alt="Dwomoh Vogue" className="h-9 w-auto" />
+                  <span className="font-heading font-bold text-sm tracking-wide">DWOMOH VOGUE</span>
+                </div>
+                <button onClick={() => setMobileOpen(false)} className="w-9 h-9 rounded-full bg-muted flex items-center justify-center">
+                  <X size={18} />
                 </button>
               </div>
 
-              {/* Search bar in mobile */}
-              <div className="px-5 py-4">
-                <div className="relative">
-                  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input
-                    placeholder="Search shoes..."
-                    className="w-full pl-9 pr-4 py-2.5 rounded-pill bg-muted border border-border text-sm font-body focus:outline-none focus:ring-2 focus:ring-gold"
-                  />
-                </div>
-              </div>
-
-              {/* Nav links */}
-              <div className="flex-1 overflow-y-auto px-2">
-                {navLinks.map((link, idx) => (
-                  <motion.div
-                    key={link.label}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                  >
-                    {(link.mega || link.dropdown) ? (
-                      <div>
-                        <button
-                          onClick={() => setMobileExpanded(mobileExpanded === link.label ? null : link.label)}
-                          className={`w-full flex items-center justify-between px-4 py-3.5 rounded-lg text-base font-heading font-medium transition-colors ${
-                            link.sale ? "text-destructive" : "hover:bg-muted"
-                          }`}
-                        >
-                          <span className="flex items-center gap-3">
-                            {link.label}
-                            {link.sale && <span className="w-2 h-2 bg-destructive rounded-full" />}
-                          </span>
-                          <motion.div animate={{ rotate: mobileExpanded === link.label ? 180 : 0 }}>
-                            <ChevronDown size={16} className="text-muted-foreground" />
-                          </motion.div>
-                        </button>
-                        <AnimatePresence>
-                          {mobileExpanded === link.label && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              className="overflow-hidden"
-                            >
-                              <div className="pl-6 pb-2 space-y-1">
-                                {link.items?.map((item) => (
-                                  <Link
-                                    key={typeof item === 'string' ? item : item.name}
-                                    to={typeof item === 'string' ? '#' : item.href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className="w-full text-left px-4 py-2.5 rounded-lg text-sm font-body text-muted-foreground hover:text-foreground hover:bg-muted transition-colors block"
-                                  >
-                                    {typeof item === 'string' ? item : item.name}
-                                  </Link>
-                                ))}
-                              </div>
+              {/* Nav links with icons */}
+              <div className="flex-1 overflow-y-auto py-2">
+                {navLinks.map((link, idx) => {
+                  const IconComp = link.icon || Home;
+                  return (
+                    <motion.div
+                      key={link.label}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.04 }}
+                    >
+                      {link.mega ? (
+                        <div>
+                          <button
+                            onClick={() => setMobileExpanded(mobileExpanded === link.label ? null : link.label)}
+                            className={`w-full flex items-center justify-between px-5 py-3.5 text-sm font-heading font-medium transition-colors hover:bg-muted ${
+                              link.sale ? "text-destructive" : ""
+                            }`}
+                          >
+                            <span className="flex items-center gap-3">
+                              <IconComp size={18} className="text-muted-foreground" />
+                              {link.label}
+                            </span>
+                            <motion.div animate={{ rotate: mobileExpanded === link.label ? 180 : 0 }}>
+                              <ChevronDown size={14} className="text-muted-foreground" />
                             </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={() => {
-                          handleNavClick(link.label, link.href);
-                          setMobileOpen(false);
-                        }}
-                        className={`w-full text-left px-4 py-3.5 rounded-lg text-base font-heading font-medium transition-colors ${
-                          link.sale ? "text-destructive" : "hover:bg-muted"
-                        } ${activeNav === link.label ? "bg-muted text-gold" : ""}`}
-                      >
-                        <span className="flex items-center gap-3">
+                          </button>
+                          <AnimatePresence>
+                            {mobileExpanded === link.label && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                className="overflow-hidden bg-muted/30"
+                              >
+                                <div className="py-1">
+                                  {link.items?.map((item) => (
+                                    <Link
+                                      key={typeof item === 'string' ? item : item.name}
+                                      to={typeof item === 'string' ? '#' : item.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      className="block px-5 pl-12 py-2.5 text-sm font-body text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                                    >
+                                      {typeof item === 'string' ? item : item.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => {
+                            handleNavClick(link.label, link.href);
+                            setMobileOpen(false);
+                          }}
+                          className={`w-full text-left flex items-center gap-3 px-5 py-3.5 text-sm font-heading font-medium transition-colors hover:bg-muted ${
+                            link.sale ? "text-destructive" : ""
+                          } ${activeNav === link.label ? "text-gold bg-muted" : ""}`}
+                        >
+                          <IconComp size={18} className={activeNav === link.label ? "text-gold" : "text-muted-foreground"} />
                           {link.label}
                           {link.sale && <span className="w-2 h-2 bg-destructive rounded-full" />}
-                        </span>
-                      </button>
-                    )}
-                  </motion.div>
-                ))}
+                        </button>
+                      )}
+                    </motion.div>
+                  );
+                })}
+
+                {/* Contact link */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: navLinks.length * 0.04 }}
+                >
+                  <button
+                    onClick={() => { navigate("/contact"); setMobileOpen(false); }}
+                    className="w-full text-left flex items-center gap-3 px-5 py-3.5 text-sm font-heading font-medium transition-colors hover:bg-muted"
+                  >
+                    <Phone size={18} className="text-muted-foreground" />
+                    Contact
+                  </button>
+                </motion.div>
               </div>
 
               {/* Bottom section */}
@@ -479,12 +468,21 @@ const Header = () => {
                         <p className="text-xs text-muted-foreground font-body">{user?.email}</p>
                       </div>
                     </div>
-                    <button
-                      onClick={() => { handleLogout(); setMobileOpen(false); }}
-                      className="w-full py-3 rounded-pill border border-destructive text-destructive text-sm font-medium hover:bg-destructive hover:text-destructive-foreground transition-colors"
-                    >
-                      Logout
-                    </button>
+                    <div className="flex gap-2">
+                      <Link
+                        to="/account"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex-1 text-center py-2.5 rounded-pill border border-border text-sm font-medium hover:bg-muted transition-colors"
+                      >
+                        Account
+                      </Link>
+                      <button
+                        onClick={() => { handleLogout(); setMobileOpen(false); }}
+                        className="flex-1 py-2.5 rounded-pill border border-destructive text-destructive text-sm font-medium hover:bg-destructive hover:text-destructive-foreground transition-colors"
+                      >
+                        Logout
+                      </button>
+                    </div>
                   </>
                 ) : (
                   <Link

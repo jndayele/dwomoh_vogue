@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 
 const trendingCards = [
   { title: "Men's Collection", image: "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=600&h=400&fit=crop", link: "/shop/men" },
-  { title: "Women's Collection", image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&h=400&fit=crop", link: "/shop/women" },
-  { title: "Kids' Collection", image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&h=400&fit=crop", link: "/shop/kids" },
+  { title: "Ladies' Collection", image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&h=400&fit=crop", link: "/shop/women" },
 ];
 
 const TrendingCard = ({ card }: { card: typeof trendingCards[0] }) => {
@@ -52,7 +51,7 @@ const TrendingPicks = () => {
           Trending Now
         </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {trendingCards.map((card) => (
             <TrendingCard key={card.title} card={card} />
           ))}
